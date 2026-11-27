@@ -1,0 +1,99 @@
+{
+  "nombre": "Canalia",
+  "eslogan": "Bolsas por mayoreo · CDMX",
+  "descripcion": "Surte tu tienda con bolsas de moda a precio de mayoreo. Envíos a toda la República.",
+  "colores": {
+    "primario": "#8a3f2c",
+    "primarioOscuro": "#6a2e1f",
+    "acento": "#d6a24a",
+    "fondo": "#faf6f1",
+    "superficie": "#ffffff",
+    "texto": "#2b211c",
+    "suave": "#7b6d64"
+  },
+  "contacto": {
+    "whatsapp": "5215500000000",
+    "telefono": "55 0000 0000",
+    "email": "ventas@ejemplo.mx",
+    "direccion": "Calle de Ejemplo 123, Centro Histórico, Cuauhtémoc, CDMX",
+    "horario": "Lunes a sábado, 10:00 a 18:00"
+  },
+  "mayoreo": { "pedidoMinimo": 1500 },
+  "pagos": {
+    "modo": "manual",
+    "pasarela": { "proveedor": "simulado", "nombre": "Tarjeta de crédito o débito" },
+    "transferencia": {
+      "banco": "BBVA (dato de ejemplo)",
+      "titular": "Canalia Demo S.A. de C.V.",
+      "clabe": "012180001234567897",
+      "cuenta": "0123456789",
+      "nota": "Usa tu número de pedido como concepto o referencia."
+    },
+    "efectivoAlRecoger": true
+  },
+  "envios": {
+    "recoger": {
+      "activo": true,
+      "nombre": "Recoger en tienda",
+      "estimado": "Listo en 1 día hábil después de confirmar tu pago"
+    },
+    "local": {
+      "activo": true,
+      "nombre": "Envío local CDMX",
+      "cobertura": "CDMX y zona metropolitana",
+      "costo": 150,
+      "gratisDesde": 5000,
+      "estimado": "1 a 2 días hábiles"
+    },
+    "nacional": {
+      "activo": true,
+      "nombre": "Envío nacional",
+      "paqueterias": "Estafeta, DHL o FedEx",
+      "gratisDesde": 15000,
+      "regiones": {
+        "centro": { "costo": 220, "estimado": "2 a 3 días hábiles" },
+        "bajio": { "costo": 260, "estimado": "2 a 4 días hábiles" },
+        "golfo": { "costo": 280, "estimado": "3 a 4 días hábiles" },
+        "norte": { "costo": 340, "estimado": "3 a 5 días hábiles" },
+        "sur": { "costo": 340, "estimado": "3 a 6 días hábiles" },
+        "lejano": { "costo": 420, "estimado": "4 a 7 días hábiles" }
+      },
+      "estados": {
+        "Aguascalientes": "bajio",
+        "Baja California": "lejano",
+        "Baja California Sur": "lejano",
+        "Campeche": "sur",
+        "Chiapas": "sur",
+        "Chihuahua": "norte",
+        "Ciudad de México": "centro",
+        "Coahuila": "norte",
+        "Colima": "bajio",
+        "Durango": "norte",
+        "Estado de México": "centro",
+        "Guanajuato": "bajio",
+        "Guerrero": "sur",
+        "Hidalgo": "centro",
+        "Jalisco": "bajio",
+        "Michoacán": "bajio",
+        "Morelos": "centro",
+        "Nayarit": "bajio",
+        "Nuevo León": "norte",
+        "Oaxaca": "sur",
+        "Puebla": "centro",
+        "Querétaro": "bajio",
+        "Quintana Roo": "lejano",
+        "San Luis Potosí": "bajio",
+        "Sinaloa": "norte",
+        "Sonora": "lejano",
+        "Tabasco": "golfo",
+        "Tamaulipas": "norte",
+        "Tlaxcala": "centro",
+        "Veracruz": "golfo",
+        "Yucatán": "sur",
+        "Zacatecas": "bajio"
+      }
+    }
+  },
+  "panel": { "pin": "1234" },
+  "avisoImagenes": "Imágenes ilustrativas de muestra: se reemplazan por las fotos reales de los productos."
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#8a3f2c"/>
+  <path d="M186 214 Q186 128 256 128 Q326 128 326 214" fill="none" stroke="#d6a24a" stroke-width="26" stroke-linecap="round"/>
+  <path d="M138 206 H374 L394 382 Q396 402 376 402 H136 Q116 402 118 382 Z" fill="#faf6f1"/>
+  <text x="256" y="350" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" fill="#8a3f2c">C</text>
+</svg>
