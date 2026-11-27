@@ -4,7 +4,10 @@ Tienda en línea para pedidos de bolsas por mayoreo, con panel para la tienda.
 
 **Para el cliente:** catálogo con filtros, precios por volumen, carrito con mínimos de compra, checkout con envío (recoger, local CDMX o nacional), pago con tarjeta, transferencia con comprobante o efectivo al recoger, y seguimiento del pedido.
 
-**Para la tienda (`/panel`, PIN de demo `1234`):** pedidos con filtros, revisión de comprobantes, cambio de estado, avisos por WhatsApp, guía de envío, edición de productos e inventario, y ajustes.
+**Para la tienda (`/panel`):**
+
+- PIN `1234` (dueña): pedidos con filtros, revisión de comprobantes, cambio de estado, avisos por WhatsApp, guía de envío, edición de productos e inventario, ajustes y venta en tienda.
+- PIN `5678` (vendedor): solo **Vender en tienda**. Registra ventas del mostrador desde celular, tablet o laptop (precio al público o de mayoreo, efectivo con cambio, tarjeta con terminal o transferencia) y descuenta del mismo inventario que la tienda en línea. Incluye corte del día.
 
 ## Desarrollo
 

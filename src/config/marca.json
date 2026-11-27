@@ -94,6 +94,6 @@
       }
     }
   },
-  "panel": { "pin": "1234" },
+  "panel": { "pin": "1234", "pinVendedor": "5678" },
   "avisoImagenes": "Imágenes ilustrativas de muestra: se reemplazan por las fotos reales de los productos."
 }

@@ -133,18 +133,21 @@ export default function PedidoPanel() {
         <div className="datos">
           <Dato etiqueta="Nombre">{pedido.cliente.nombre}</Dato>
           {pedido.cliente.negocio && <Dato etiqueta="Negocio">{pedido.cliente.negocio}</Dato>}
-          <Dato etiqueta="WhatsApp">{pedido.cliente.telefono}</Dato>
+          {pedido.cliente.telefono && <Dato etiqueta="WhatsApp">{pedido.cliente.telefono}</Dato>}
+          {pedido.vendedor && <Dato etiqueta="Registró">{pedido.vendedor === 'duena' ? 'Dueña' : 'Vendedor'}</Dato>}
           {pedido.cliente.email && <Dato etiqueta="Correo">{pedido.cliente.email}</Dato>}
           {pedido.cliente.factura && <Dato etiqueta="Factura">RFC {pedido.cliente.rfc}</Dato>}
         </div>
-        <a
-          className="boton boton-secundario boton-ancho"
-          href={`https://wa.me/${telefono}?text=${textoWhatsApp}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Icono nombre="whatsapp" /> Avisar al cliente por WhatsApp
-        </a>
+        {pedido.cliente.telefono && pedido.canal !== 'tienda' && (
+          <a
+            className="boton boton-secundario boton-ancho"
+            href={`https://wa.me/${telefono}?text=${textoWhatsApp}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icono nombre="whatsapp" /> Avisar al cliente por WhatsApp
+          </a>
+        )}
       </section>
 
       <section className="bloque">

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Icono from './components/Icono.jsx'
 import { Avisos, SubirAlCambiar } from './components/comunes.jsx'
-import { useDatos, getCarrito, getConfig, getPedidos, panelAbierto, salirPanel, escucharEventos } from './lib/store.js'
+import { useDatos, getCarrito, getConfig, getPedidos, panelRol, salirPanel, escucharEventos } from './lib/store.js'
 import { dinero } from './lib/reglas.js'
 import { avisar, sonarCampana } from './lib/avisos.js'
 
@@ -18,6 +18,7 @@ import PanelPedidos from './pages/panel/Pedidos.jsx'
 import PedidoPanel from './pages/panel/PedidoPanel.jsx'
 import PanelProductos from './pages/panel/Productos.jsx'
 import Ajustes from './pages/panel/Ajustes.jsx'
+import Vender from './pages/panel/Vender.jsx'
 
 function Tienda() {
   const lineas = useDatos(() => getCarrito().length)
@@ -86,14 +87,19 @@ function Tienda() {
 }
 
 function Panel() {
-  const abierto = useDatos(panelAbierto)
+  const rol = useDatos(panelRol)
+  const abierto = !!rol
+  const esDuena = rol === 'duena'
   const sinVer = useDatos(() => getPedidos().filter((p) => !p.visto).length)
   const config = useDatos(getConfig)
 
-  // Avisos en vivo cuando llega un pedido o un comprobante (desde otra pestaña o dispositivo del mismo navegador).
+  // Avisos en vivo cuando llega un pedido, un comprobante o una venta en tienda (desde otra pestaña del mismo navegador).
   useEffect(() => {
     if (!abierto) return
     return escucharEventos((e) => {
+      if (e.tipo === 'venta_tienda') {
+        avisar(`Venta en tienda ${e.id} · ${dinero(e.total)}`, 'nuevo', 5000)
+      }
       if (e.tipo === 'pedido_nuevo') {
         avisar(`Pedido nuevo ${e.id} · ${e.nombre} · ${dinero(e.total)}`, 'nuevo', 6000)
         sonarCampana()
@@ -123,7 +129,9 @@ function Panel() {
         <Link to="/panel" className="logo">
           <span className="logo-nombre">{config.nombre}</span>
           <span className="logo-eslogan">
-            Panel de la tienda · {config.pagos.modo === 'pasarela' ? 'versión con pasarela' : 'versión transferencia/efectivo'}
+            {esDuena
+              ? `Panel de la tienda · ${config.pagos.modo === 'pasarela' ? 'versión con pasarela' : 'versión transferencia/efectivo'}`
+              : 'Vendedor · venta en tienda'}
           </span>
         </Link>
         <button className="boton-icono" onClick={salirPanel} aria-label="Salir">
@@ -132,30 +140,44 @@ function Panel() {
       </header>
 
       <main className="contenido">
-        <Routes>
-          <Route path="/panel" element={<PanelPedidos />} />
-          <Route path="/panel/pedido/:id" element={<PedidoPanel />} />
-          <Route path="/panel/productos" element={<PanelProductos />} />
-          <Route path="/panel/ajustes" element={<Ajustes />} />
-          <Route path="*" element={<Navigate to="/panel" replace />} />
-        </Routes>
+        {esDuena ? (
+          <Routes>
+            <Route path="/panel" element={<PanelPedidos />} />
+            <Route path="/panel/vender" element={<Vender />} />
+            <Route path="/panel/pedido/:id" element={<PedidoPanel />} />
+            <Route path="/panel/productos" element={<PanelProductos />} />
+            <Route path="/panel/ajustes" element={<Ajustes />} />
+            <Route path="*" element={<Navigate to="/panel" replace />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route path="/panel/vender" element={<Vender />} />
+            <Route path="*" element={<Navigate to="/panel/vender" replace />} />
+          </Routes>
+        )}
       </main>
 
-      <nav className="nav-inferior">
-        <NavLink to="/panel" end>
-          <Icono nombre="pedidos" />
-          Pedidos
-          {sinVer > 0 && <span className="globo">{sinVer}</span>}
-        </NavLink>
-        <NavLink to="/panel/productos">
-          <Icono nombre="catalogo" />
-          Productos
-        </NavLink>
-        <NavLink to="/panel/ajustes">
-          <Icono nombre="ajustes" />
-          Ajustes
-        </NavLink>
-      </nav>
+      {esDuena && (
+        <nav className="nav-inferior">
+          <NavLink to="/panel" end>
+            <Icono nombre="pedidos" />
+            Pedidos
+            {sinVer > 0 && <span className="globo">{sinVer}</span>}
+          </NavLink>
+          <NavLink to="/panel/vender">
+            <Icono nombre="efectivo" />
+            Vender
+          </NavLink>
+          <NavLink to="/panel/productos">
+            <Icono nombre="catalogo" />
+            Productos
+          </NavLink>
+          <NavLink to="/panel/ajustes">
+            <Icono nombre="ajustes" />
+            Ajustes
+          </NavLink>
+        </nav>
+      )}
     </div>
   )
 }

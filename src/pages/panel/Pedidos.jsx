@@ -12,11 +12,14 @@ const VISTAS = {
   revision: { texto: 'Pagos por revisar', estados: ['pago_en_revision'] },
   preparar: { texto: 'Por preparar', estados: ['en_preparacion', 'por_pagar_en_tienda'] },
   enviados: { texto: 'Enviados', estados: ['enviado'] },
+  tienda: { texto: 'Ventas en tienda', estados: null, canal: 'tienda' },
   cerrados: { texto: 'Cerrados', estados: ['entregado', 'cancelado'] },
   todos: { texto: 'Todos', estados: null }
 }
 
-const enVista = (vista, pedido) => !VISTAS[vista].estados || VISTAS[vista].estados.includes(pedido.estado)
+const enVista = (vista, pedido) =>
+  (!VISTAS[vista].estados || VISTAS[vista].estados.includes(pedido.estado)) &&
+  (!VISTAS[vista].canal || pedido.canal === VISTAS[vista].canal)
 
 export default function PanelPedidos() {
   const pedidos = useDatos(getPedidos)
@@ -31,17 +34,24 @@ export default function PanelPedidos() {
   const hoy = new Date().toDateString()
   const deHoy = pedidos.filter((p) => new Date(p.creado).toDateString() === hoy && p.estado !== 'cancelado')
   const porRevisar = pedidos.filter((p) => p.estado === 'pago_en_revision').length
+  const suma = (lista) => lista.reduce((s, p) => s + p.total, 0)
+  const enLineaHoy = deHoy.filter((p) => p.canal !== 'tienda')
+  const tiendaHoy = deHoy.filter((p) => p.canal === 'tienda')
 
   return (
     <>
-      <div className="metricas">
-        <div>
-          <span>Pedidos hoy</span>
-          <strong>{deHoy.length}</strong>
-        </div>
+      <div className="metricas panel-metricas">
         <div>
           <span>Vendido hoy</span>
-          <strong>{dinero(deHoy.reduce((s, p) => s + p.total, 0))}</strong>
+          <strong>{dinero(suma(deHoy))}</strong>
+        </div>
+        <div>
+          <span>En línea ({enLineaHoy.length})</span>
+          <strong>{dinero(suma(enLineaHoy))}</strong>
+        </div>
+        <div>
+          <span>En tienda ({tiendaHoy.length})</span>
+          <strong>{dinero(suma(tiendaHoy))}</strong>
         </div>
         <div className={porRevisar ? 'llamativa' : ''}>
           <span>Pagos por revisar</span>
@@ -72,6 +82,7 @@ export default function PanelPedidos() {
               <div>
                 <strong>
                   {p.id} {!p.visto && <span className="punto-nuevo">Nuevo</span>}
+                  {p.canal === 'tienda' && <span className="etiqueta-canal">En tienda</span>}
                 </strong>
                 <span>
                   {p.cliente.nombre}

@@ -214,12 +214,55 @@ export function marcarVisto(id) {
   }
 }
 
+// --- Ventas en la tienda física (mostrador) ---
+// Se guardan junto con los pedidos en línea para que inventario y reportes sean uno solo.
+export function crearVentaTienda({ items, total, metodo, cliente, recibido }) {
+  const ahora = new Date().toISOString()
+  const venta = {
+    id: siguienteFolio(),
+    creado: ahora,
+    canal: 'tienda',
+    cliente: {
+      nombre: cliente.nombre.trim() || 'Cliente en tienda',
+      negocio: '',
+      telefono: cliente.telefono.replace(/\D/g, ''),
+      email: ''
+    },
+    entrega: { tipo: 'mostrador', direccion: null, estimado: '' },
+    items,
+    subtotal: total,
+    envio: 0,
+    total,
+    pago: { modo: 'tienda', metodo, estado: 'pagado', comprobante: null, nota: '', recibido: recibido || null },
+    estado: 'entregado',
+    historial: [{ estado: 'entregado', fecha: ahora, nota: 'Venta en tienda' }],
+    guia: null,
+    visto: true,
+    vendedor: panelRol()
+  }
+  guardarPedidos([venta, ...getPedidos()])
+  moverStock(items, -1)
+  avisar({ tipo: 'venta_tienda', id: venta.id, total })
+  return venta
+}
+
+export const ventasTiendaDeHoy = () => {
+  const hoy = new Date().toDateString()
+  return getPedidos().filter((p) => p.canal === 'tienda' && new Date(p.creado).toDateString() === hoy)
+}
+
 // --- Acceso al panel (demo con PIN) ---
-export const panelAbierto = () => sessionStorage.getItem(PREFIJO + 'panel') === '1'
+// 'duena' ve todo; 'vendedor' solo puede vender en tienda.
+export function panelRol() {
+  const v = sessionStorage.getItem(PREFIJO + 'panel')
+  return v === '1' ? 'duena' : v
+}
+export const panelAbierto = () => !!panelRol()
 
 export function entrarPanel(pin) {
-  if (pin !== marca.panel.pin) return false
-  sessionStorage.setItem(PREFIJO + 'panel', '1')
+  const rol = pin === marca.panel.pin ? 'duena' : pin === marca.panel.pinVendedor ? 'vendedor' : null
+  if (!rol) return false
+  sessionStorage.setItem(PREFIJO + 'panel', rol)
   avisar()
   return true
 }

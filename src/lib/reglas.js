@@ -94,13 +94,23 @@ export const ESTADOS = {
 export const METODOS = {
   tarjeta: 'Tarjeta (pasarela en línea)',
   transferencia: 'Transferencia / depósito',
-  efectivo: 'Efectivo al recoger'
+  efectivo: 'Efectivo al recoger',
+  efectivo_tienda: 'Efectivo (en tienda)',
+  terminal: 'Tarjeta con terminal',
+  transferencia_tienda: 'Transferencia (en tienda)'
 }
 
 export const ENTREGAS = {
   recoger: 'Recoger en tienda',
   local: 'Envío local CDMX',
-  nacional: 'Envío nacional'
+  nacional: 'Envío nacional',
+  mostrador: 'Venta en tienda'
+}
+
+// Precio por pieza en la tienda física: mayoreo (por escalas) o menudeo (precio al público).
+export function precioTienda(producto, cantidadTotal, tipo) {
+  if (tipo === 'menudeo' && producto.precioPublicoSugerido > 0) return producto.precioPublicoSugerido
+  return escalaPara(producto, cantidadTotal).actual.precio
 }
 
 // Pasos que ve el cliente en el seguimiento de su pedido.

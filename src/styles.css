@@ -1523,3 +1523,194 @@ h3 {
     transition: none !important;
   }
 }
+
+/* --- Vender en tienda (mostrador) --- */
+.vender-columnas {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .vender-columnas {
+    grid-template-columns: 1fr 380px;
+    align-items: start;
+  }
+  .ticket {
+    position: sticky;
+    top: 120px;
+    margin-top: 0 !important;
+  }
+}
+.vender .chips {
+  margin-bottom: 10px;
+}
+.rejilla-venta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .rejilla-venta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ficha-venta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px;
+  text-align: left;
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+  cursor: pointer;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+.ficha-venta:active {
+  transform: scale(0.98);
+}
+.ficha-venta.sin-stock {
+  opacity: 0.5;
+}
+.ficha-arte {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.ficha-arte .arte {
+  object-fit: cover;
+}
+.stock-ok,
+.stock-bajo,
+.stock-cero {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.stock-ok {
+  color: var(--ok);
+}
+.stock-bajo {
+  color: var(--alerta);
+}
+.stock-cero {
+  color: var(--error);
+}
+.ticket h2 {
+  margin-bottom: 6px;
+}
+.ticket-linea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.ticket-linea > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.ticket-linea .suave {
+  font-size: 0.8rem;
+}
+.ticket-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ticket-acciones .cantidad {
+  height: 38px;
+}
+.ticket-acciones .cantidad button,
+.ticket-acciones .cantidad input {
+  width: 36px;
+}
+.metodos-tienda {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.metodos-tienda .opcion {
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 4px;
+  font-size: 0.82rem;
+  background: var(--superficie);
+  justify-content: center;
+}
+.cambio-ok {
+  color: var(--ok) !important;
+  font-weight: 700 !important;
+}
+.corte {
+  margin-top: 16px;
+}
+.corte .metricas,
+.panel-metricas {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 640px) {
+  .corte .metricas,
+  .panel-metricas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.venta-lista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.venta-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ok) 15%, var(--superficie));
+  color: var(--ok);
+}
+.elegir-cabeza {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.elegir-cabeza h2 {
+  margin: 0;
+}
+.etiqueta-canal {
+  font-size: 0.68rem;
+  background: var(--tenue);
+  color: var(--primarioOscuro);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.ticket-flotante {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 15;
+  padding: 14px 16px;
+  border-radius: 999px;
+  background: var(--primario);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 24px #0003;
+}
+.ticket {
+  scroll-margin-top: 80px;
+}
+@media (min-width: 900px) {
+  .ticket-flotante {
+    display: none;
+  }
+}

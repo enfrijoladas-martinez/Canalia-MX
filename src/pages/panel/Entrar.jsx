@@ -29,7 +29,8 @@ export default function Entrar() {
         {error && <p className="alerta">PIN incorrecto</p>}
         <button className="boton boton-primario boton-ancho">Entrar</button>
         <p className="nota">
-          Demo: el PIN está en <code>marca.json</code> (1234). En producción se usa un inicio de sesión real.
+          Demo: dueña <strong>1234</strong> (todo el panel) · vendedor <strong>5678</strong> (solo vender en tienda). En
+          producción cada persona tiene su propio usuario.
         </p>
         <Link to="/" className="boton boton-texto boton-ancho">
           Ir a la tienda
